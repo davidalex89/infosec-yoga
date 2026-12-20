@@ -39,4 +39,4 @@ infosec.yoga, or anywhere else, without asking you again.
 
 ## What makes a good line
 
-See "What works" in the [README](README.md).
+See the tips in the [README](README.md).
