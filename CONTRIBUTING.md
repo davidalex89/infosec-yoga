@@ -26,6 +26,11 @@ A pull request here is a way to send an idea, not a change to the site. Lines th
 get recorded and added to the site separately. The pull request is then closed with the
 "added" label.
 
+## What happens to a suggestion
+
+Each new suggestion gets an automatic check for spam and offensive content, which adds a
+label. A person still reads every suggestion either way.
+
 ## Terms
 
 By suggesting a line, through the form or a pull request, you confirm that you wrote it, and
