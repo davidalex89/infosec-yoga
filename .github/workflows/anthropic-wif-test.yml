@@ -1,0 +1,50 @@
+# .github/workflows/anthropic-wif-test.yml
+# Each successful run sends Claude one billed message.
+# Delete this file after testing.
+name: anthropic-wif-test
+on:
+  push:
+    branches: ["**"]
+    paths: [.github/workflows/anthropic-wif-test.yml]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  call-claude:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch GitHub OIDC token
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const token = await core.getIDToken('https://api.anthropic.com');
+            core.setSecret(token);
+            core.exportVariable('JWT', token);
+      - name: Exchange for an Anthropic access token and call Claude
+        env:
+          FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+        run: |
+          : "${FEDERATION_RULE_ID:?missing repo variable}" "${ORGANIZATION_ID:?missing repo variable}"
+          : "${SERVICE_ACCOUNT_ID:?missing repo variable}" "${WORKSPACE_ID:?missing repo variable}"
+          ACCESS_TOKEN=$(curl -sS https://api.anthropic.com/v1/oauth/token \
+            -H "content-type: application/json" \
+            --data @- <<JSON | jq -er '.access_token // error(tojson)'
+          {
+            "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+            "assertion": "$JWT",
+            "federation_rule_id": "$FEDERATION_RULE_ID",
+            "organization_id": "$ORGANIZATION_ID",
+            "service_account_id": "$SERVICE_ACCOUNT_ID",
+            "workspace_id": "$WORKSPACE_ID"
+          }
+          JSON
+          ) && curl -sS https://api.anthropic.com/v1/messages \
+            -H "authorization: Bearer $ACCESS_TOKEN" \
+            -H "anthropic-version: 2026-10-21" \
+            -H "content-type: application/json" \
+            --data '{"model": "claude-sonnet-5-5", "max_tokens": 1024,
+              "messages": [{"role": "user", "content": "Hello, Claude"}]}' \
+            | jq -e 'if .type == "error" then error(tojson) else . end'
