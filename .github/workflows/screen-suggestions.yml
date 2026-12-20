@@ -1,8 +1,8 @@
 name: Screen suggestions
 
-# Checks each new suggestion for spam and offensive content with Claude, then labels it.
-# It never comments. It never checks out or runs code from a pull request: the script
-# comes from main, and a pull request's files are only read as text through the API.
+# Checks each new or edited issue for spam and offensive content with Claude, then labels
+# it. It never comments. Suggestions sent as pull requests aren't checked automatically:
+# GitHub blocks pull_request_target on public repositories by default.
 # Claude is reached through Anthropic workload identity federation, so no API key is
 # stored here. The rule only accepts runs from main in this repository. Its four IDs are
 # kept as encrypted secrets only so that GitHub masks them in the public run logs.
@@ -10,13 +10,11 @@ name: Screen suggestions
 on:
   issues:
     types: [opened, edited, reopened]
-  pull_request_target:
-    types: [opened, synchronize, reopened]
 
 permissions: {}
 
 concurrency:
-  group: screen-${{ github.event.issue.number || github.event.pull_request.number }}
+  group: screen-${{ github.event.issue.number }}
   cancel-in-progress: true
 
 jobs:
@@ -27,10 +25,9 @@ jobs:
     permissions:
       contents: read
       issues: write
-      pull-requests: write
       id-token: write
     steps:
-      - name: Check out the script from main, never the pull request
+      - name: Check out the script from main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}

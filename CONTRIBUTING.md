@@ -28,8 +28,8 @@ get recorded and added to the site separately. The pull request is then closed w
 
 ## What happens to a suggestion
 
-Each new suggestion gets an automatic check for spam and offensive content, which adds a
-label. A person still reads every suggestion either way.
+Suggestions sent through the form get an automatic check for spam and offensive content,
+which adds a label. A person reads every suggestion, form or pull request.
 
 ## Terms
 
