@@ -1,0 +1,42 @@
+name: Suggest a line
+description: Send a new line for infosec.yoga.
+title: "Line: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One line per form, please. The lines already on the site aren't listed here, so if yours is close to one of them it may not be used. The README has a few examples of what works.
+  - type: textarea
+    id: line
+    attributes:
+      label: The line
+      description: Written the way it should be read aloud. Most work best under 25 words.
+      placeholder: You cannot pour from an empty cup. The board has approved a smaller cup.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of line is it?
+      options:
+        - Breathing or body cue
+        - Affirmation
+        - Fortune
+        - Horoscope
+        - Short story
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name for the thanks list (optional)
+      description: If your line is used, this name goes in the README. Leave it blank to stay off the list. Your GitHub username still shows on this issue.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I wrote this line, and I release it under CC0 1.0, so it can be used, edited and recorded without asking me again.
+          required: true
