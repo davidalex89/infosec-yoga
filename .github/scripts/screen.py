@@ -1,12 +1,10 @@
 """Screen one suggestion for spam and offensive content, and label it.
 
-Run by .github/workflows/screen-suggestions.yml, for a new or edited issue, or for a pull
-request's files in submissions/.
+Run by .github/workflows/screen-suggestions.yml for a new, edited or reopened issue.
 
 Claude's answer is held to two yes/no fields by a JSON schema, and nothing it writes is
 posted anywhere: the script only adds or removes three fixed labels. The suggestion text is
-untrusted, so it goes to Claude as data inside tags. Pull request files are read through the
-API as text, never checked out or run.
+untrusted, so it goes to Claude as data inside tags.
 """
 
 import json
@@ -19,7 +17,6 @@ import anthropic
 
 MODEL = "claude-sonnet-5-5"
 MAX_CHARS = 4000  # far longer than any real suggestion; anything bigger isn't sent
-MAX_FILES = 10
 CLEAN, SPAM, REVIEW = "screened", "possible spam", "needs review"
 
 SYSTEM = """You screen suggestions sent to a public GitHub repository. People suggest short lines for infosec.yoga, a guided-breathing page for people who work in security, compliance and AI governance. Between breaths it reads lines that sound like meditation guidance, affirmations, fortunes or short stories, with a dry turn about the job.
@@ -59,22 +56,6 @@ def issue_text(event):
     return issue["number"], f"{issue['title']}\n\n{issue.get('body') or ''}"
 
 
-def pull_request_text(repo, event):
-    pr = event["pull_request"]
-    number, sha = pr["number"], pr["head"]["sha"]
-    files = json.loads(gh("api", "--paginate", "--slurp", f"repos/{repo}/pulls/{number}/files"))
-    files = [f for page in files for f in page]
-    submissions = [f for f in files if f["filename"].startswith("submissions/") and f["filename"] != "submissions/README.md" and f["status"] != "removed"]
-    others = [f["filename"] for f in files if f not in submissions]
-    if others:
-        print(f"files outside submissions/: {len(others)}")
-    if not submissions or len(submissions) > MAX_FILES:
-        return number, None, True
-    parts = [f"{pr['title']}\n\n{pr.get('body') or ''}"]
-    for f in submissions:
-        path = urllib.parse.quote(f["filename"])
-        parts.append(gh("api", "-H", "Accept: application/vnd.github.raw", f"repos/{repo}/contents/{path}?ref={sha}"))
-    return number, "\n\n".join(parts), bool(others)
 
 
 def classify(text):
@@ -99,17 +80,13 @@ def classify(text):
 def main():
     repo = os.environ["GITHUB_REPOSITORY"]
     event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
-    if os.environ["GITHUB_EVENT_NAME"] == "issues":
-        number, text = issue_text(event)
-        if number is None:
-            print("edit didn't change the title or text; nothing to screen")
-            return
-        needs_review = False
-    else:
-        number, text, needs_review = pull_request_text(repo, event)
+    number, text = issue_text(event)
+    if number is None:
+        print("edit didn't change the title or text; nothing to screen")
+        return
 
-    if text is None or len(text) > MAX_CHARS:
-        print("nothing to screen, too many files, or too long to send; leaving it for a person")
+    if len(text) > MAX_CHARS:
+        print("too long to send; leaving it for a person")
         set_labels(repo, number, {REVIEW})
         return
 
@@ -128,7 +105,7 @@ def main():
     wanted = set()
     if spam:
         wanted.add(SPAM)
-    if offensive or needs_review:
+    if offensive:
         wanted.add(REVIEW)
     set_labels(repo, number, wanted or {CLEAN})
 
