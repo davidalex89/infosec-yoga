@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        One line per form, please. The lines already on the site aren't listed here, so if yours is close to one of them it may not be used. The README has a few examples of what works.
+        One line per form, please. The README has a few examples.
   - type: textarea
     id: line
     attributes:

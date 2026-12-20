@@ -1,21 +1,20 @@
 # Infosec Yoga
 
-[infosec.yoga](https://infosec.yoga) is guided breathing for people who work in security,
-compliance and AI governance. A calm voice guides your breathing, and between breaths it
-reads a line about the job.
+[infosec.yoga](https://infosec.yoga) is a guided breathing site for people who work in
+security, compliance and AI governance. Between breaths, a calm voice reads a short line
+about the job.
 
-This repo collects suggestions for new lines. The lines already on the site aren't kept
-here. You can hear them there.
+This repo is where you can suggest new lines.
 
-## Suggest a line
+## How to suggest one
 
-The easiest way is the
+Fill in the
 [Suggest a line](https://github.com/davidalex89/infosec-yoga/issues/new?template=suggest-a-line.yml)
-form. You can also open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) explains both.
+form. If you'd rather send a pull request, [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
 
-## What works
+## Examples
 
-A few of the lines on the site now:
+These are already on the site:
 
 > Let go of attachments, especially from senders you do not recognize.
 
@@ -25,24 +24,24 @@ A few of the lines on the site now:
 
 > You cannot pour from an empty cup. The board has approved a smaller cup.
 
-What they have in common:
+## Tips
 
-- They read like a real meditation cue, affirmation or fortune, right up to the last few
-  words.
-- The ending is something specific that people in the job will recognize. The ports, the
-  board, the smaller cup.
-- They're short. Most are under 25 words. Stories and horoscopes can run longer.
-- They're heard, not read. A voice reads each one once, so it has to make sense on one
-  listen. Skip abbreviations a voice would trip over, and anything that only works in print.
-- Nothing mean about real people or companies. Roles are fine: the auditor, the vendor,
-  legal, the intern.
+Keep it short. Most lines are under 25 words, though stories and horoscopes run longer.
+
+Each line is read out loud once, so it has to make sense the first time you hear it.
+Abbreviations and wordplay that only work on the page tend to fall flat.
+
+The good ones sound like an ordinary meditation or affirmation until the last few words,
+which land on something anyone in the job will recognize.
+
+Please leave real people and companies out of it. Roles are fine: the auditor, the vendor,
+legal, the intern.
 
 ## What happens next
 
-Suggestions get read every so often. A line may be edited before it's recorded, and not
-every one will be used. That includes good ones that turn out to be close to a line the
-site already has. If yours is used, its issue gets the "added" label, and the name you gave
-for credit goes in the list below.
+I read suggestions every so often. Some get edited before they're recorded, and not every
+one gets used. If yours does, the issue gets an "added" label, and the name you gave goes on
+the thanks list below.
 
 ## Thanks
 
@@ -50,6 +49,5 @@ Nobody yet.
 
 ## License
 
-Everything here, including every suggestion, is released under [CC0 1.0](LICENSE), which
-puts it in the public domain. By suggesting a line, you confirm you wrote it and release it
-the same way.
+Everything here, suggestions included, is released under [CC0 1.0](LICENSE), so anyone can
+use it. By suggesting a line, you're saying you wrote it and you're fine with that.
