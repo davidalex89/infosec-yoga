@@ -4,7 +4,8 @@ name: Screen suggestions
 # It never comments. It never checks out or runs code from a pull request: the script
 # comes from main, and a pull request's files are only read as text through the API.
 # Claude is reached through Anthropic workload identity federation, so no API key is
-# stored here. The rule only accepts runs from main in this repository.
+# stored here. The rule only accepts runs from main in this repository. Its four IDs are
+# kept as encrypted secrets only so that GitHub masks them in the public run logs.
 
 on:
   issues:
@@ -53,8 +54,8 @@ jobs:
       - name: Screen the suggestion
         env:
           GH_TOKEN: ${{ github.token }}
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
         run: python .github/scripts/screen.py
